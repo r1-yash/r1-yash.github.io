@@ -125,10 +125,9 @@ mark { padding: 2px 6px; background: var(--white); color: var(--bg); }
 .legend { justify-content: flex-start; gap: 6px 26px; }
 .legend span { display: inline-flex; align-items: center; gap: 9px; }
 .k { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--white); }
-.k.lc, .k.goal { background: var(--accent); }
-.k.agent { background: none; border: 2px solid var(--white); }
-.trail { width: 22px; height: 3px; background: var(--white); border-radius: 2px; }
-.trail.agent { background: radial-gradient(circle, var(--white) 1.4px, transparent 1.6px) 0 0 / 5.5px 3px; }
+.k.lc, .k.you, .trail { background: var(--accent); }
+.trail { width: 22px; height: 3px; border-radius: 2px; }
+.k.agent, .trail.agent { background: #ff5c5c; }
 .after { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; color: var(--muted); font-size: 16px; }
 
 /* 06 Play */

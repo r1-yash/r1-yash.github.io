@@ -16,6 +16,7 @@ const KEYS = {
   ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
   KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
 };
+const BLUE = '#5f82ff', RED = '#ff5c5c', DIM_RED = '#7a3538', WHITE = '#f4f4f5'; // player, agent, agent's dead ends, goal
 const seconds = (t) => `${t.toFixed(2)} s`;
 
 export function play() {
@@ -187,12 +188,16 @@ export function play() {
   }
 
   // Lines between cells, then one last piece up to where the marker is now.
-  function trail(steps, side, colour, thick, last) {
-    ctx.strokeStyle = colour; ctx.lineWidth = thick;
+  function trail(steps, colour, last) {
+    ctx.strokeStyle = colour; ctx.lineWidth = cell * .2;
     ctx.beginPath();
-    for (const [a, b] of steps) { ctx.moveTo(X(a) + side, Y(a) + side); ctx.lineTo(X(b) + side, Y(b) + side); }
-    if (last) { ctx.moveTo(X(last[0]) + side, Y(last[0]) + side); ctx.lineTo(last[1][0] + side, last[1][1] + side); }
+    for (const [a, b] of steps) { ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(b), Y(b)); }
+    if (last) { ctx.moveTo(X(last[0]), Y(last[0])); ctx.lineTo(...last[1]); }
     ctx.stroke();
+  }
+  function disc([x, y], colour) {
+    ctx.fillStyle = colour;
+    ctx.beginPath(); circle(x, y, cell * .38); ctx.fill();
   }
 
   function draw(dt) {
@@ -209,39 +214,45 @@ export function play() {
     }
     ctx.fill();
 
-    // Trails are lines, so they can't be mistaken for walls. In a race each keeps
-    // to its own side of the corridor, so both show where the routes overlap.
+    // Trails are lines down the middle of the corridor, so they can't be mistaken
+    // for walls. Where both have been, the line is striped in both colours.
     const pace = mode === 'idle' ? IDLE_STEP : RACE_STEP;
     const agentAt = between(agentFrom, agent.cell, agentTime / pace);
-    const side = player ? cell * .17 : 0;
+    const playerAt = player && between(player.from, player.cell, player.time);
     const route = new Set(agent.path);
     const tried = [], current = [];
     for (const [to, from] of agent.cameFrom) {
-      if (to !== agent.cell) (route.has(to) ? current : tried).push([from, to]);
+      // The step being taken now is drawn separately, up to the marker.
+      if (to === agent.cell && from === agentFrom) continue;
+      (route.has(to) ? current : tried).push([from, to]);
     }
     ctx.lineCap = 'round';
-    ctx.setLineDash([0, cell / 3]);
-    trail(tried, side, '#55555c', cell * .13);
-    trail(current, side, '#c9c9ce', cell * .15, [agentFrom, agentAt]);
-    ctx.setLineDash([]);
+    trail(tried, DIM_RED);
+    trail(current, RED, [agentFrom, agentAt]);
     if (player) {
-      const playerAt = between(player.from, player.cell, player.time);
-      trail(player.trail, -side, '#f4f4f5', cell * .15, [player.from, playerAt]);
+      trail(player.trail, BLUE, [player.from, playerAt]);
+      const key = (a, b) => Math.min(a, b) * dots.length + Math.max(a, b);
+      const walked = new Set(player.trail.map(([a, b]) => key(a, b)));
+      ctx.lineCap = 'butt';
+      ctx.setLineDash([cell / 2, cell / 2]);
+      trail([...tried, ...current].filter(([a, b]) => walked.has(key(a, b))), RED);
+      ctx.setLineDash([]);
     }
 
     const beat = isStill() ? 0 : Math.sin(pulse * 4) * .05;
-    ctx.fillStyle = '#5f82ff';
+    ctx.fillStyle = WHITE;
     ctx.beginPath(); circle(X(goal), Y(goal), cell * (.36 + beat)); ctx.fill();
 
-    // The player is a solid disc and the agent a wider ring, so on the same cell
-    // the ring goes round the disc and both stay visible.
+    // Both markers are the same size. When they meet, the disc is half and half,
+    // so neither hides the other.
+    disc(agentAt, RED);
     if (player) {
-      const [x, y] = between(player.from, player.cell, player.time);
-      ctx.fillStyle = '#f4f4f5';
-      ctx.beginPath(); circle(x, y, cell * .3); ctx.fill();
+      disc(playerAt, BLUE);
+      if (Math.hypot(agentAt[0] - playerAt[0], agentAt[1] - playerAt[1]) < cell * .4) {
+        ctx.fillStyle = RED;
+        ctx.beginPath(); ctx.arc(...playerAt, cell * .38, -Math.PI / 2, Math.PI / 2); ctx.fill();
+      }
     }
-    ctx.strokeStyle = '#f4f4f5'; ctx.lineWidth = Math.max(1.5, cell * .11);
-    ctx.beginPath(); circle(...agentAt, cell * .46); ctx.stroke();
 
     if (counting) {
       const n = String(Math.ceil(-clock) || 1), size = cell * 1.1;
