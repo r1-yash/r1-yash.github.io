@@ -19,6 +19,7 @@ Then open http://localhost:8000.
 | `js/loop.js` | One animation loop for the page. It skips anything off screen and stops when nothing is moving |
 | `js/field.js` | WebGL background and the large Y. Each dot of the Y is on a spring |
 | `js/dottext.js`, `js/font.js` | A hand-drawn dot font, and headings that assemble from scattered dots |
+| `js/settle.js` | Finishes a scroll that stops just short of a section, only in the direction of travel |
 | `js/clock.js` | The time in India, wherever the visitor is |
 | `js/data.js`, `js/activity.js`, `js/matrix.js` | Daily activity from [OneGrid](https://github.com/r1-yash/OneGrid) and recent commits from the GitHub API |
 | `js/maze.js`, `js/play.js` | The maze, its search agent and the race |

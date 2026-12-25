@@ -17,7 +17,7 @@ const KEYS = {
   ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
   KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
 };
-const seconds = (t) => `${t.toFixed(1)} s`;
+const seconds = (t) => `${t.toFixed(2)} s`;
 
 export function play() {
   const byId = (id) => document.getElementById(id);
@@ -250,6 +250,13 @@ export function play() {
   });
   addEventListener('keyup', (e) => { held = held.filter((d) => d !== KEYS[e.code]); });
   addEventListener('blur', () => { held = []; });
+
+  // Leaving the maze ends the race, so the page gets its arrow keys back.
+  let wasVisible = false;
+  new IntersectionObserver(([e]) => {
+    if (wasVisible && !e.isIntersecting && playing()) end();
+    wasVisible = e.isIntersecting;
+  }).observe(canvas);
 
   // Outside a race a tap moves the goal to the nearest open cell.
   canvas.addEventListener('click', (e) => {

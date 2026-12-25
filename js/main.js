@@ -5,6 +5,7 @@ import { field } from './field.js';
 import { activity } from './activity.js';
 import { nav } from './nav.js';
 import { play } from './play.js';
+import { settle } from './settle.js';
 import { stack } from './stack.js';
 
 // On a very slow connection the page may already have fallen back to plain text.
@@ -18,6 +19,7 @@ stack(document.getElementById('stack'));
 copyButtons();
 activity();
 play();
+settle();
 
 const arrivals = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); arrivals.unobserve(e.target); }

@@ -14,7 +14,7 @@
 .panel-bar { color: var(--muted); border-bottom: 1px solid var(--line); }
 .panel-foot { border-top: 1px solid var(--line); }
 .muted, .note { color: var(--muted); }
-.note { margin-top: 16px; font-size: 14px; line-height: 1.5; }
+.note { margin-top: 16px; font-size: 16px; line-height: 1.5; }
 .points { display: grid; gap: 12px; }
 .points li { position: relative; padding-left: 20px; max-width: 38em; }
 .points li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
@@ -80,7 +80,7 @@ html:not(.js) .copy, html:not(.js) .picker, html:not(.js) #game, html:not(.js) .
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); }
 figure { border-block: 1px solid var(--line); }
 figure img { display: block; width: 100%; height: auto; }
-figcaption { padding: 11px clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+figcaption { padding: 11px clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
 .commands { margin-top: 12px; border: 1px solid var(--line); }
 .commands li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 8px 7px 14px; }
 .commands li + li { border-top: 1px solid var(--line); }
@@ -102,7 +102,7 @@ mark { padding: 2px 6px; background: var(--white); color: var(--bg); }
 .steps li::before { content: counter(step); color: var(--muted); font: 400 14px/1.9 var(--mono); }
 
 /* 04 Logs */
-.log { padding: 12px 0; font: 400 15px/1.5 var(--mono); }
+.log { padding: 12px 0; font: 400 16px/1.5 var(--mono); }
 .log li { display: grid; grid-template-columns: 5em 8.4em minmax(0, 1fr); gap: 0 16px; padding: 7px clamp(20px, 2.4vw, 32px); }
 .log time { color: var(--muted); }
 .log .source { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -121,13 +121,13 @@ mark { padding: 2px 6px; background: var(--white); color: var(--bg); }
 .matrix { padding: 26px clamp(16px, 2vw, 28px) 8px; }
 .matrix:focus-visible { outline-offset: -4px; }
 .matrix canvas { display: block; width: 100%; cursor: crosshair; touch-action: pan-y; }
-.reading { min-height: 3.2em; padding: 0 clamp(20px, 2.4vw, 32px) 14px; font: 400 15px/1.6 var(--mono); color: var(--white); }
+.reading { min-height: 3.2em; padding: 0 clamp(20px, 2.4vw, 32px) 14px; font: 400 16px/1.6 var(--mono); color: var(--white); }
 .legend { justify-content: flex-start; gap: 6px 26px; }
 .legend span { display: inline-flex; align-items: center; gap: 9px; }
 .k { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--white); }
 .k.lc, .k.goal { background: var(--accent); }
 .k.agent { background: none; border: 2px solid var(--white); }
-.after { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; color: var(--muted); font-size: 15px; }
+.after { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; color: var(--muted); font-size: 16px; }
 
 /* 06 Play */
 #maze { display: block; width: 100%; cursor: crosshair; }
@@ -169,3 +169,7 @@ button.button { cursor: pointer; font-family: var(--mono); line-height: 1.6; }
 }
 
 .project, #experience { scroll-margin-top: 36px; }
+
+/* Narrow two-column panels: leave room for the links to take two lines */
+@media (max-width: 1240px) { .group:not(:last-child) { padding-bottom: 82px; } }
+@media (max-width: 380px) { .group:first-child:not(:last-child) { padding-bottom: 104px; } }

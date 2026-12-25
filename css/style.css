@@ -55,7 +55,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Sections */
 main { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; overflow-x: clip; }
-section { min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); padding: clamp(56px, 10vh, 120px) var(--edge); scroll-snap-align: start; }
+section { min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); padding: clamp(56px, 10vh, 120px) var(--edge); }
 
 /* Dot lettering: font-size is the size of one cell in the dot font. */
 .dots { position: relative; font-size: clamp(7px, .72vw, 10px); margin-top: 1.8em; line-height: 1; }
@@ -91,10 +91,6 @@ section { min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--
 .js .y-slot { display: block; justify-self: center; width: 100%; max-width: min(600px, 74vh); aspect-ratio: 1; }
 
 @media (min-width: 1240px) { .progress { display: grid; } }
-
-@media (min-width: 1000px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html { scroll-snap-type: y proximity; }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

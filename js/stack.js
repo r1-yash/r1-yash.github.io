@@ -32,7 +32,7 @@ export function stack(section) {
     // A short wait, so the mouse can cross other tools on its way to a link.
     let timer = 0;
     item.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse' && e.target === item) timer = setTimeout(light, 110, item);
+      if (e.pointerType === 'mouse' && !groups.classList.contains('filtering')) timer = setTimeout(light, 110, item);
     });
     item.addEventListener('pointerleave', () => clearTimeout(timer));
     button.addEventListener('focus', () => { if (button.matches(':focus-visible')) light(item); });
