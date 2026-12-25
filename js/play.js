@@ -22,7 +22,7 @@ const seconds = (t) => `${t.toFixed(2)} s`;
 export function play() {
   const byId = (id) => document.getElementById(id);
   const game = byId('game'), canvas = byId('maze'), button = byId('race');
-  const label = byId('game-state'), timer = byId('game-time'), help = byId('game-help'), result = byId('game-result');
+  const label = byId('game-state'), timer = byId('game-time'), help = byId('game-help'), result = byId('game-result'), mind = byId('mind');
   const ctx = canvas.getContext('2d');
 
   let cols = 0, rows = 0, cell = 10, dpr = 1, width = 0;
@@ -32,6 +32,8 @@ export function play() {
   let mode = 'idle';         // idle, countdown, race, chase (agent won, player still going), over
   let clock = 0, agentFinish = 0;
   let held = [];             // directions held, newest first
+  let notes = [];            // scores still showing on the maze
+  let said = 9;              // seconds since the line under the maze last changed
 
   // --- set-up --------------------------------------------------------------
   function fresh() {
@@ -39,7 +41,7 @@ export function play() {
     ({ maze, goal } = next);
     dots ??= new Float32Array(maze.walls.length);
     agent = new Agent(maze, next.start, goal);
-    agentFrom = agent.cell; agentTime = 0; rest = 0;
+    agentFrom = agent.cell; agentTime = 0; rest = 0; notes = []; said = 9;
     if (isStill()) settle();
     return next.start;
   }
@@ -140,11 +142,26 @@ export function play() {
     while (agentTime >= pace && !agent.done) {
       agentTime -= pace;
       agentFrom = agent.cell;
+      const before = agent.thought;
       agent.step();
+      if (agent.thought !== before) think(agent.thought);
     }
   }
 
+  // Show the scores the agent really used, for a moment. The line in words changes
+  // less often, so there is time to read it.
+  const way = (from, to) => ({ [-cols]: 'up', [cols]: 'down', [-1]: 'left', 1: 'right' })[to - from];
+  function think({ at, options, scores, next }) {
+    options.forEach((c, i) => notes.push({ cell: c, text: Math.round(scores[i]), chosen: c === next, age: 0 }));
+    if (said < .7) return;
+    said = 0;
+    mind.textContent = `Agent's options: ${options.map((c, i) => `${way(at, c)} ${scores[i].toFixed(1)}`).join(', ')}. It went ${way(at, next)}.`;
+  }
+
   function update(dt) {
+    said += dt;
+    for (const note of notes) note.age += dt;
+    notes = notes.filter((note) => note.age < 1.6);
     if (mode === 'idle') {
       if (isStill()) return;
       if (!agent.done) { moveAgent(dt, IDLE_STEP); return; }
@@ -243,6 +260,20 @@ export function play() {
     ctx.fillStyle = WHITE;
     ctx.beginPath(); circle(X(goal), Y(goal), cell * (.36 + beat)); ctx.fill();
 
+    // Scores sit on the cells they belong to. Drawn over a dark disc to stay readable.
+    if (notes.length) {
+      ctx.font = `500 ${Math.max(10, cell * .52)}px "Geist Mono", monospace`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const { cell: c, text, chosen, age } of notes) {
+        ctx.globalAlpha = Math.min(1, (1.6 - age) * 2);
+        ctx.fillStyle = '#0a0a0b';
+        ctx.beginPath(); circle(X(c), Y(c), cell * .5); ctx.fill();
+        ctx.fillStyle = chosen ? RED : '#a5a5ac';
+        ctx.fillText(text, X(c), Y(c) + .5);
+      }
+      ctx.globalAlpha = 1;
+    }
+
     // Both markers are the same size. When they meet, the disc is half and half,
     // so neither hides the other.
     disc(agentAt, RED);
@@ -277,7 +308,7 @@ export function play() {
   button.addEventListener('click', () => (mode === 'countdown' || mode === 'race' ? end() : race()));
 
   addEventListener('keydown', (e) => {
-    if (!playing()) return;
+    if (!playing() || e.target.closest?.('input')) return;
     if (e.key === 'Escape') { end(); return; }
     const dir = KEYS[e.code];
     if (!dir || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -307,7 +338,7 @@ export function play() {
     });
     goal = best;
     agent = new Agent(maze, agent.cell, goal);
-    agentFrom = agent.cell; agentTime = 0; rest = 0;
+    agentFrom = agent.cell; agentTime = 0; rest = 0; notes = [];
     if (isStill()) settle();
     wake(task);
   });

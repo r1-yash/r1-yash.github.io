@@ -61,6 +61,7 @@ export class Agent {
   constructor(maze, start, goal, random = Math.random) {
     Object.assign(this, { maze, goal, random, cell: start, path: [start], seen: new Set([start]) });
     this.cameFrom = new Map(); // each cell reached, and the cell before it
+    this.thought = null;       // the last junction: the ways on, their scores, and the choice
   }
   get done() { return this.cell === this.goal; }
 
@@ -73,6 +74,7 @@ export class Agent {
     if (options.length) {
       const scores = options.map(guess);
       const next = options[scores.indexOf(Math.min(...scores))];
+      if (options.length > 1) this.thought = { at: this.cell, options, scores, next };
       this.cameFrom.set(next, this.cell);
       this.cell = next;
       this.seen.add(this.cell);
