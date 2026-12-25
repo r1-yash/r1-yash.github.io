@@ -7,6 +7,21 @@ const GLYPHS = {
   P: '####.|#...#|#...#|####.|#....|#....|#....',
   L: '#....|#....|#....|#....|#....|#....|#####',
   C: '.###.|#...#|#....|#....|#....|#...#|.###.',
+  A: '.###.|#...#|#...#|#####|#...#|#...#|#...#',
+  B: '####.|#...#|#...#|####.|#...#|#...#|####.',
+  D: '####.|#...#|#...#|#...#|#...#|#...#|####.',
+  E: '#####|#....|#....|####.|#....|#....|#####',
+  F: '#####|#....|#....|####.|#....|#....|#....',
+  G: '.###.|#...#|#....|#.###|#...#|#...#|.###.',
+  H: '#...#|#...#|#...#|#####|#...#|#...#|#...#',
+  J: '..###|...#.|...#.|...#.|...#.|#..#.|.##..',
+  K: '#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#',
+  M: '#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#',
+  O: '.###.|#...#|#...#|#...#|#...#|#...#|.###.',
+  R: '####.|#...#|#...#|####.|#.#..|#..#.|#...#',
+  T: '#####|..#..|..#..|..#..|..#..|..#..|..#..',
+  V: '#...#|#...#|#...#|#...#|#...#|.#.#.|..#..',
+  '+': '.....|..#..|..#..|#####|..#..|..#..|.....',
   a: '|.|.###.|....#|.####|#...#|.####',
   c: '|.|.###.|#...#|#....|#...#|.###.',
   d: '....#|....#|.####|#...#|#...#|#...#|.####',
@@ -55,4 +70,23 @@ export function word(text) {
     x += g.width + 1;
   }
   return { cells, width: x - 1 };
+}
+
+/** A short word as a small SVG: every dot of the grid, with the lit ones on top. */
+export function dotSvg(text) {
+  const { cells, width } = word(text);
+  const dot = ([x, y]) => `M${x + .5} ${y + .5}h0`;
+  const all = Array.from({ length: width * 7 }, (_, i) => [i % width, Math.floor(i / width)]);
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', `0 0 ${width} 7`);
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [name, list] of [['unlit', all], ['lit', cells]]) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('class', name);
+    path.setAttribute('d', list.map(dot).join(''));
+    path.setAttribute('stroke-width', '.78');
+    path.setAttribute('stroke-linecap', 'round');
+    svg.append(path);
+  }
+  return svg;
 }

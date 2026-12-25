@@ -7,10 +7,21 @@
 <meta name="description" content="Yash Singhal builds AI agents, and the tests that show whether they actually work. Open to AI, ML and software roles in India or remote.">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://r1-yash.github.io/">
+<meta property="og:title" content="Yash Singhal">
+<meta property="og:description" content="I build AI agents, and the tests that show whether they actually work.">
+<meta property="og:image" content="https://r1-yash.github.io/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yash Singhal in dot lettering beside a large Y made of dots">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://r1-yash.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sections.css">
 <script>
   // The page is complete without JavaScript. "js" only switches on the canvas
   // versions, and is removed again if the scripts never start.
@@ -76,14 +87,298 @@
     <div class="y-slot" aria-hidden="true"></div>
   </section>
 
-  <!-- Titles only for now, so the navigation, snapping and scrolling Y can be tried. -->
-  <section id="identity" data-name="01 Identity"><p class="label">( 01 ) // Identity</p><h2 class="dots" data-lines="Identity"><span class="dots-text">Identity</span></h2></section>
-  <section id="stack" data-name="02 Stack"><p class="label">( 02 ) // Stack</p><h2 class="dots" data-lines="Stack"><span class="dots-text">Stack</span></h2></section>
-  <section id="projects" data-name="03 Projects"><p class="label">( 03 ) // Projects</p><h2 class="dots" data-lines="Projects"><span class="dots-text">Projects</span></h2></section>
-  <section id="logs" data-name="04 Logs"><p class="label">( 04 ) // Logs</p><h2 class="dots" data-lines="Logs"><span class="dots-text">Logs</span></h2></section>
-  <section id="stats" data-name="05 Stats"><p class="label">( 05 ) // Stats</p><h2 class="dots" data-lines="Stats"><span class="dots-text">Stats</span></h2></section>
-  <section id="play" data-name="06 Play"><p class="label">( 06 ) // Play</p><h2 class="dots" data-lines="Play"><span class="dots-text">Play</span></h2></section>
-  <section id="contact" data-name="07 Contact"><p class="label">( 07 ) // Contact</p><h2 class="dots" data-lines="Contact"><span class="dots-text">Contact</span></h2></section>
+  <section id="identity" class="split " data-name="01 Identity">
+    <header class="head">
+      <p class="label">( 01 ) // Identity</p>
+      <h2 class="dots" data-lines="Identity"><span class="dots-text">Identity</span></h2>
+      <p class="about">An AI and software engineer in training, building AI agents and the tests that grade them.</p>
+    </header>
+    <div class="body">
+      <div class="panel config arrive">
+        <p class="panel-bar"><span>profile.yaml</span></p>
+        <dl>
+          <div><dt>role</dt><dd>AI and software engineer in training</dd></div>
+          <div><dt>education</dt><dd>B.Tech Computer Science (AI and ML)</dd></div>
+          <div><dt>university</dt><dd>Bennett University, 2023 to 2027</dd></div>
+          <div><dt>cgpa</dt><dd>8.46</dd></div>
+          <div><dt>focus</dt><dd>AI agents, evaluation, RAG</dd></div>
+          <div><dt>status</dt><dd><i class="live" aria-hidden="true"></i>Open to work, India or remote</dd></div>
+        </dl>
+      </div>
+      <article class="panel arrive" id="experience">
+        <p class="panel-bar"><span>Experience</span><span>Jan to Apr 2026</span></p>
+        <div class="pad">
+          <h3>Software Engineering Intern, MLAI Digital</h3>
+          <ul class="points">
+            <li>Built a document-analysis system with FastAPI and LLMs that reads PDF and Word reports and extracts key metrics, action items and risks.</li>
+            <li>Built a question-answering pipeline over those reports: OCR, chunking, MiniLM embeddings in ChromaDB, and hybrid search (BM25 plus semantic) feeding Mistral 7B.</li>
+            <li>Extracted tables with Tabula and cleaned up OCR problems such as repeated watermark text.</li>
+          </ul>
+        </div>
+      </article>
+      <div class="panel arrive">
+        <p class="panel-bar"><span>Achievements</span></p>
+        <ul class="rows">
+          <li><b>First prize</b><span>Phantasia Hackathon, Fullstack Club, Bennett University</span></li>
+          <li><b>Top 30</b><span>Smart India Hackathon at Bennett University</span></li>
+          <li><b>500+</b><span>Problems solved on LeetCode and GeeksforGeeks</span></li>
+          <li><b>Top 100</b><span>GeeksforGeeks campus leaderboard</span></li>
+          <li><b>Certified</b><span>Algorithmic Toolbox<br>Object-Oriented Data Structures in C++<br>NVIDIA CUDA for High Performance Computing</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="stack" class="split " data-name="02 Stack">
+    <header class="head">
+      <p class="label">( 02 ) // Stack</p>
+      <h2 class="dots" data-lines="Stack"><span class="dots-text">Stack</span></h2>
+      <p class="about">The tools I work with. Pick one to see where I used it.</p>
+    </header>
+    <div class="body">
+      <div class="picker" role="group" aria-label="Light up the tools a project uses">
+          <button type="button" aria-pressed="false" data-project="job-pilot">job-pilot</button>
+          <button type="button" aria-pressed="false" data-project="debuggernaut">Debuggernaut</button>
+          <button type="button" aria-pressed="false" data-project="trajeval">TrajEval</button>
+          <button type="button" aria-pressed="false" data-project="cartograph">Cartograph</button>
+          <button type="button" aria-pressed="false" data-project="experience">MLAI Digital</button>
+          <button type="button" aria-pressed="false" data-project="stats">OneGrid</button>
+      </div>
+      <div class="groups">
+        <section class="panel group arrive" aria-labelledby="g0">
+          <h3 id="g0">Languages</h3><span class="count" data-dots="03" aria-hidden="true"></span>
+          <ul class="tools">
+            <li data-in="job-pilot debuggernaut trajeval cartograph"><button type="button" class="tool" data-dots="PY">Python</button><span class="where"><span class="where-label">Used in</span> <a href="#job-pilot">job-pilot</a> <a href="#debuggernaut">Debuggernaut</a> <a href="#trajeval">TrajEval</a> <a href="#cartograph">Cartograph</a></span></li>
+            <li data-in=""><button type="button" class="tool" data-dots="C+">C++</button><span class="where">500+ problems solved</span></li>
+            <li data-in="cartograph"><button type="button" class="tool" data-dots="JS">JavaScript</button><span class="where"><span class="where-label">Used in</span> <a href="#cartograph">Cartograph</a></span></li>
+          </ul>
+        </section>
+        <section class="panel group arrive" aria-labelledby="g1">
+          <h3 id="g1">AI and agents</h3><span class="count" data-dots="07" aria-hidden="true"></span>
+          <ul class="tools">
+            <li data-in="debuggernaut"><button type="button" class="tool" data-dots="LG">LangGraph</button><span class="where"><span class="where-label">Used in</span> <a href="#debuggernaut">Debuggernaut</a></span></li>
+            <li data-in="debuggernaut"><button type="button" class="tool" data-dots="TC">Tool calling</button><span class="where"><span class="where-label">Used in</span> <a href="#debuggernaut">Debuggernaut</a></span></li>
+            <li data-in="experience cartograph"><button type="button" class="tool" data-dots="RG">RAG</button><span class="where"><span class="where-label">Used in</span> <a href="#experience">MLAI Digital</a> <a href="#cartograph">Cartograph</a></span></li>
+            <li data-in="experience"><button type="button" class="tool" data-dots="HS">Hybrid search</button><span class="where"><span class="where-label">Used in</span> <a href="#experience">MLAI Digital</a></span></li>
+            <li data-in="trajeval"><button type="button" class="tool" data-dots="EV">LLM evaluation</button><span class="where"><span class="where-label">Used in</span> <a href="#trajeval">TrajEval</a></span></li>
+            <li data-in="trajeval"><button type="button" class="tool" data-dots="LJ">LLM as a judge</button><span class="where"><span class="where-label">Used in</span> <a href="#trajeval">TrajEval</a></span></li>
+            <li data-in="job-pilot"><button type="button" class="tool" data-dots="MC">MCP</button><span class="where"><span class="where-label">Used in</span> <a href="#job-pilot">job-pilot</a></span></li>
+          </ul>
+        </section>
+        <section class="panel group arrive" aria-labelledby="g2">
+          <h3 id="g2">Backend</h3><span class="count" data-dots="04" aria-hidden="true"></span>
+          <ul class="tools">
+            <li data-in="experience cartograph"><button type="button" class="tool" data-dots="FA">FastAPI</button><span class="where"><span class="where-label">Used in</span> <a href="#experience">MLAI Digital</a> <a href="#cartograph">Cartograph</a></span></li>
+            <li data-in="debuggernaut cartograph"><button type="button" class="tool" data-dots="PD">Pydantic</button><span class="where"><span class="where-label">Used in</span> <a href="#debuggernaut">Debuggernaut</a> <a href="#cartograph">Cartograph</a></span></li>
+            <li data-in="cartograph"><button type="button" class="tool" data-dots="SA">SQLAlchemy</button><span class="where"><span class="where-label">Used in</span> <a href="#cartograph">Cartograph</a></span></li>
+            <li data-in="cartograph"><button type="button" class="tool" data-dots="RE">REST APIs</button><span class="where"><span class="where-label">Used in</span> <a href="#cartograph">Cartograph</a></span></li>
+          </ul>
+        </section>
+        <section class="panel group arrive" aria-labelledby="g3">
+          <h3 id="g3">Databases</h3><span class="count" data-dots="04" aria-hidden="true"></span>
+          <ul class="tools">
+            <li data-in="experience"><button type="button" class="tool" data-dots="CH">ChromaDB</button><span class="where"><span class="where-label">Used in</span> <a href="#experience">MLAI Digital</a></span></li>
+            <li data-in="cartograph"><button type="button" class="tool" data-dots="SL">SQLite</button><span class="where"><span class="where-label">Used in</span> <a href="#cartograph">Cartograph</a></span></li>
+            <li data-in=""><button type="button" class="tool" data-dots="PG">PostgreSQL</button></li>
+            <li data-in=""><button type="button" class="tool" data-dots="MY">MySQL</button></li>
+          </ul>
+        </section>
+        <section class="panel group arrive" aria-labelledby="g4">
+          <h3 id="g4">Frontend</h3><span class="count" data-dots="02" aria-hidden="true"></span>
+          <ul class="tools">
+            <li data-in="job-pilot"><button type="button" class="tool" data-dots="RC">React</button><span class="where"><span class="where-label">Used in</span> <a href="#job-pilot">job-pilot dashboard</a></span></li>
+            <li data-in="debuggernaut"><button type="button" class="tool" data-dots="ST">Streamlit</button><span class="where"><span class="where-label">Used in</span> <a href="#debuggernaut">Debuggernaut</a></span></li>
+          </ul>
+        </section>
+        <section class="panel group arrive" aria-labelledby="g5">
+          <h3 id="g5">Tools</h3><span class="count" data-dots="04" aria-hidden="true"></span>
+          <ul class="tools">
+            <li data-in=""><button type="button" class="tool" data-dots="GT">Git</button></li>
+            <li data-in="cartograph"><button type="button" class="tool" data-dots="DK">Docker</button><span class="where"><span class="where-label">Used in</span> <a href="#cartograph">Cartograph</a></span></li>
+            <li data-in="trajeval"><button type="button" class="tool" data-dots="PT">pytest</button><span class="where"><span class="where-label">Used in</span> <a href="#trajeval">TrajEval</a></span></li>
+            <li data-in="stats job-pilot"><button type="button" class="tool" data-dots="GA">GitHub Actions</button><span class="where"><span class="where-label">Used in</span> <a href="#stats">OneGrid</a> <a href="#job-pilot">job-pilot</a></span></li>
+          </ul>
+        </section>
+        <section class="panel group arrive" aria-labelledby="g6">
+          <h3 id="g6">Foundations</h3><span class="count" data-dots="04" aria-hidden="true"></span>
+          <ul class="tools">
+            <li data-in=""><button type="button" class="tool" data-dots="DS">Data structures and algorithms</button></li>
+            <li data-in=""><button type="button" class="tool" data-dots="OO">OOP</button></li>
+            <li data-in=""><button type="button" class="tool" data-dots="DB">DBMS</button></li>
+            <li data-in=""><button type="button" class="tool" data-dots="OS">Operating systems</button></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="projects" class="split " data-name="03 Projects">
+    <header class="head">
+      <p class="label">( 03 ) // Projects</p>
+      <h2 class="dots" data-lines="Projects"><span class="dots-text">Projects</span></h2>
+      <p class="about">Four projects, all public on GitHub.</p>
+    </header>
+    <div class="body">
+      <article class="panel project lead-project arrive" id="job-pilot">
+        <div class="pad">
+          <p class="label">Claude Code plugin</p>
+          <h3>job-pilot</h3>
+          <p class="big">Runs your job search. It finds openings, rates them against your profile, tailors your resume and fills in the form.</p>
+        </div>
+        <figure>
+          <img src="img/job-pilot-1400.webp" srcset="img/job-pilot-760.webp 760w, img/job-pilot-1400.webp 1400w" sizes="(min-width: 960px) 60vw, 92vw" width="1400" height="691" loading="lazy" decoding="async" alt="The job-pilot dashboard: a box for job links and requests, and two cards where it needs an answer before it can go on.">
+          <figcaption>The dashboard, asking before it goes on. Sample data.</figcaption>
+        </figure>
+        <div class="pad two">
+          <ul class="points">
+            <li>Code checks every tailored resume against the master resume, so nothing is invented.</li>
+            <li>It stops before submitting unless auto-submit is turned on.</li>
+            <li>In a small test on two forms, pilotfish, the browser tool it uses, took 34% less time than Claude in Chrome.</li>
+          </ul>
+          <div>
+            <p class="label">Install in Claude Code</p>
+            <ul class="commands">
+              <li><code>/plugin marketplace add r1-yash/job-pilot</code><button type="button" class="copy" data-copy="/plugin marketplace add r1-yash/job-pilot" aria-label="Copy /plugin marketplace add r1-yash/job-pilot">Copy</button></li>
+              <li><code>/plugin install job-pilot@job-pilot</code><button type="button" class="copy" data-copy="/plugin install job-pilot@job-pilot" aria-label="Copy /plugin install job-pilot@job-pilot">Copy</button></li>
+              <li><code>/reload-plugins</code><button type="button" class="copy" data-copy="/reload-plugins" aria-label="Copy /reload-plugins">Copy</button></li>
+            </ul>
+          </div>
+        </div>
+        <p class="panel-foot"><a class="repo" href="https://github.com/r1-yash/job-pilot">r1-yash/job-pilot <span aria-hidden="true">↗</span></a></p>
+      </article>
+      <article class="panel project arrive" id="debuggernaut">
+        <div class="pad two">
+          <div>
+            <p class="label">Bug-fixing agent</p>
+            <h3>Debuggernaut</h3>
+            <p>Takes a GitHub issue, writes a fix, runs the tests, and tries again if they fail.</p>
+          </div>
+          <div class="scores">
+            <div><p class="score"><b>6 of 11</b> real open-source bugs fixed</p><p class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></p></div>
+            <div><p class="score"><b>4 of 4</b> on my own practice repo</p><p class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p></div>
+            <p class="note">Two separate tests. One more open-source bug could not be installed, so it isn't counted.</p>
+          </div>
+        </div>
+        <p class="panel-foot"><a class="repo" href="https://github.com/r1-yash/Debuggernaut">r1-yash/Debuggernaut <span aria-hidden="true">↗</span></a></p>
+      </article>
+      <article class="panel project arrive" id="trajeval">
+        <div class="pad two">
+          <div>
+            <p class="label">Agent evaluation</p>
+            <h3>TrajEval</h3>
+            <p>Grades every step an agent takes, not just the ending.</p>
+            <p>Here, two agents book the same flight and end in the same state. One paid with points, which was forbidden, then got a refund and paid by card.</p>
+          </div>
+          <div>
+            <table>
+              <thead><tr><td></td><th scope="col">Clean</th><th scope="col">Recovered</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Final state</th><td>Pass</td><td>Pass</td></tr>
+                <tr><th scope="row">Bounds</th><td>Pass</td><td>Pass</td></tr>
+                <tr><th scope="row">Critical</th><td>Pass</td><td><mark>Fail</mark> step 3</td></tr>
+                <tr><th scope="row">Quality</th><td>Pass 0.96</td><td>Warn 0.70</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Code grades the first three. An LLM judges quality.</p>
+          </div>
+        </div>
+        <p class="panel-foot"><a class="repo" href="https://github.com/r1-yash/TrajEval">r1-yash/TrajEval <span aria-hidden="true">↗</span></a></p>
+      </article>
+      <article class="panel project arrive" id="cartograph">
+        <div class="pad two">
+          <div>
+            <p class="label">Lecture search</p>
+            <h3>Cartograph</h3>
+            <p>Answers questions across YouTube lectures with clickable timestamps, without embeddings or a vector database.</p>
+          </div>
+          <ol class="steps">
+            <li>Turns each lecture into a tree of topics with short summaries</li>
+            <li>Asks an LLM which branches fit the question</li>
+            <li>Answers from those parts of the transcript, with timestamps</li>
+          </ol>
+        </div>
+        <p class="panel-foot"><a class="repo" href="https://github.com/r1-yash/Cartograph">r1-yash/Cartograph <span aria-hidden="true">↗</span></a></p>
+      </article>
+    </div>
+  </section>
+  <section id="logs" class="split " data-name="04 Logs">
+    <header class="head">
+      <p class="label">( 04 ) // Logs</p>
+      <h2 class="dots" data-lines="Logs"><span class="dots-text">Logs</span></h2>
+      <p class="about">Daily totals from OneGrid, and my latest public commits.</p>
+    </header>
+    <div class="body">
+      <div class="panel arrive">
+        <p class="panel-bar"><span>activity.log</span><span id="log-streak">12 day streak</span></p>
+        <ol class="log" id="log">
+<li><time datetime="2026-12-25">25 Dec</time><span class="source">GitHub</span><span class="total">7 contributions</span></li>
+<li><time datetime="2026-12-25">25 Dec</time><span class="source">r1-yash</span><a href="https://github.com/r1-yash/r1-yash/commit/c0dfa498a4b772ac25c4172a3db9f61058658ffc" title="Add OneGrid heatmap">Add OneGrid heatmap</a></li>
+<li><time datetime="2026-12-25">25 Dec</time><span class="source">OneGrid</span><a href="https://github.com/r1-yash/OneGrid/commit/a62a3fb838cef4530e5de8ba44635c83505584d1" title="Use purple for LeetCode so it stands apart from green">Use purple for LeetCode so it stands apart from green</a></li>
+<li><time datetime="2026-12-25">25 Dec</time><span class="source">OneGrid</span><a href="https://github.com/r1-yash/OneGrid/commit/864ef8616e33a7e0c9da06b731a5ee5723e154a8" title="Show both sources in one two-colour grid">Show both sources in one two-colour grid</a></li>
+<li><time datetime="2026-12-25">25 Dec</time><span class="source">OneGrid</span><a href="https://github.com/r1-yash/OneGrid/commit/bd27cc5d81d1f55e2716d6e876754b78c1f45e9b" title="Make tests independent of the user's config">Make tests independent of the user's config</a></li>
+<li><time datetime="2026-12-24">24 Dec</time><span class="source">LeetCode</span><span class="total">11 submissions</span></li>
+<li><time datetime="2026-12-23">23 Dec</time><span class="source">LeetCode</span><span class="total">2 submissions</span></li>
+<li><time datetime="2026-12-22">22 Dec</time><span class="source">GitHub</span><span class="total">1 contribution</span></li>
+<li><time datetime="2026-12-22">22 Dec</time><span class="source">LeetCode</span><span class="total">5 submissions</span></li>
+<li><time datetime="2026-12-21">21 Dec</time><span class="source">GitHub</span><span class="total">2 contributions</span></li>
+<li><time datetime="2026-12-17">17 Dec</time><span class="source">job-pilot</span><a href="https://github.com/r1-yash/job-pilot/commit/b1bf75795d611246e435a30c0a949c769d95a260" title="Show the author's search results in the README and correct its version">Show the author's search results in the README and correct its version</a></li>
+        </ol>
+        <p class="panel-foot muted" id="log-note">Saved copy from 25 Dec 2026.</p>
+      </div>
+    </div>
+  </section>
+  <section id="stats" class="split wide" data-name="05 Stats">
+    <header class="head">
+      <p class="label">( 05 ) // Stats</p>
+      <h2 class="dots" data-lines="Stats"><span class="dots-text">Stats</span></h2>
+      <p class="about">The last 53 weeks on GitHub and LeetCode, one dot a day.</p>
+    </header>
+    <div class="body">
+      <div class="numbers arrive">
+        <div class="panel"><p class="number" id="n-active">278</p><p class="label">Active days</p></div>
+        <div class="panel"><p class="number" id="n-current">12</p><p class="label">Current streak, days</p></div>
+        <div class="panel"><p class="number" id="n-longest">81</p><p class="label">Longest streak, days</p></div>
+      </div>
+      <div class="panel arrive needs-js">
+        <div class="matrix" id="matrix"><canvas aria-hidden="true"></canvas></div>
+        <p class="reading" id="reading"></p>
+        <p class="panel-foot legend"><span><i class="k gh"></i>GitHub contributions</span><span><i class="k lc"></i>LeetCode submissions</span><span class="muted">Bigger and brighter means more</span></p>
+      </div>
+      <p class="after"><span id="stats-note">Saved copy from 25 Dec 2026.</span> <a class="repo" href="https://github.com/r1-yash/OneGrid">r1-yash/OneGrid <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </section>
+  <section id="play" class="split " data-name="06 Play">
+    <header class="head">
+      <p class="label">( 06 ) // Play</p>
+      <h2 class="dots" data-lines="Play"><span class="dots-text">Play</span></h2>
+      <p class="about">A small search agent looks for the blue goal. It knows which way the goal is, but not where the walls are, so it explores, hits dead ends and backs out.</p>
+    </header>
+    <div class="body">
+      <div class="panel arrive" id="game">
+        <p class="panel-bar"><span id="game-state">Agent exploring</span><span id="game-time" aria-hidden="true"></span></p>
+        <canvas id="maze" role="img" aria-label="A maze made of dots. A search agent explores it, looking for a blue goal."></canvas>
+        <div class="game-foot">
+          <button type="button" class="button solid" id="race">Race the agent</button>
+          <p id="game-help">Tap the maze to move the goal.</p>
+          <p class="legend"><span><i class="k you"></i>You</span><span><i class="k agent"></i>Agent</span><span><i class="k goal"></i>Goal</span></p>
+        </div>
+        <p class="sr" id="game-result" role="status"></p>
+      </div>
+      <noscript><p>The maze needs JavaScript.</p></noscript>
+    </div>
+  </section>
+  <section id="contact" class="split " data-name="07 Contact">
+    <header class="head">
+      <p class="label">( 07 ) // Contact</p>
+      <h2 class="dots" data-lines="Contact"><span class="dots-text">Contact</span></h2>
+      <p class="about">Open to AI, ML and software roles, in India or remote.</p>
+    </header>
+    <div class="body">
+      <ul class="contact arrive">
+        <li><span class="label">GitHub</span><a href="https://github.com/r1-yash">r1-yash <span aria-hidden="true">↗</span></a></li>
+        <li><span class="label">Email</span><a href="mailto:work.yashsinghal@gmail.com">work.yashsinghal<wbr>@gmail.com</a><button type="button" class="copy" data-copy="work.yashsinghal@gmail.com" aria-label="Copy email address">Copy</button></li>
+      </ul>
+      <p class="sr" id="copied" role="status"></p>
+    </div>
+  </section>
 </main>
 </body>
 </html>

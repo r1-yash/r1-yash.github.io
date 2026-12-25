@@ -10,6 +10,7 @@ const STIFF = 95, DAMP = 11; // springs: a little bounce, then rest
 const CAMERA = 3.4;          // distance of the viewer from the Y
 const RISE = .11;            // how far the letter floats above its panel
 const PARKED = .1;           // brightness of the Y behind the content
+const PARKED_SMALL = .045;   // dimmer on phones, where it can pass behind text
 
 const GRID_VERTEX = `
 attribute vec2 at;
@@ -69,19 +70,18 @@ function inLetter(x, y) {
   return inside;
 }
 
-// Distance inside the edge of the panel; negative means outside.
-function panelDepth(panel, x, y) {
-  if (panel === 'round') return 1 - Math.hypot(x, y);
+// Distance inside the edge of the rounded square; negative means outside.
+function panelDepth(x, y) {
   const r = .26, qx = Math.abs(x) - (.94 - r), qy = Math.abs(y) - (.94 - r);
   return r - Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - Math.min(Math.max(qx, qy), 0);
 }
 
-function buildY(panel, across) {
+function buildY(across) {
   const pitch = 2 / across, dots = [];
   for (let row = 0; row < across; row++) {
     for (let col = 0; col < across; col++) {
       const x = -1 + (col + .5) * pitch, y = 1 - (row + .5) * pitch;
-      const depth = panelDepth(panel, x, y);
+      const depth = panelDepth(x, y);
       if (depth < 0) continue;
       const letter = inLetter(x, y);
       dots.push(letter
@@ -95,7 +95,7 @@ function buildY(panel, across) {
 const ease = (t) => t * t * (3 - 2 * t);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-export function field(canvas, slot, panel) {
+export function field(canvas, slot) {
   let W = 0, H = 0, dpr = 1, dots = [], n = 0, move, live, gridCount = 0;
   let gl = null, programs = null, ctx = null;
   let heat = 0, mx = 0, my = 0, tiltX = 0, tiltY = 0, startCentre = 0, lastScroll = -1;
@@ -183,7 +183,7 @@ export function field(canvas, slot, panel) {
   // --- set-up --------------------------------------------------------------
   function build() {
     const small = W < 960;
-    dots = buildY(panel, small ? 50 : panel === 'round' ? 80 : 76);
+    dots = buildY(small ? 50 : 76);
     n = dots.length;
     move = new Float32Array(n * 6);  // offset x, y, z and velocity x, y, z
     live = new Float32Array(n * 4);
@@ -233,7 +233,7 @@ export function field(canvas, slot, panel) {
     const px = small ? W * .5 : W * .7, py = H * .54, ps = small ? W * .42 : Math.min(W * .26, H * .4);
     return {
       x: x + (px - x) * e, y: y + (py - y) * e, scale: scale + (ps - scale) * e,
-      fade: 1 + (PARKED - 1) * ease(clamp(p * 1.7, 0, 1)), p,
+      fade: 1 + ((small ? PARKED_SMALL : PARKED) - 1) * ease(clamp(p * 1.7, 0, 1)), p,
     };
   }
 
