@@ -16,9 +16,10 @@ export function clock(root) {
   const pulse = root.querySelector('.live');
   const ctx = canvas.getContext('2d');
   const digits = LEFT.map(() => ({ value: '', dots: [], t: 1 }));
-  let shown = '', minute = '', second = 0, cell = 1, dpr = 1;
+  let timer = 0, shown = '', minute = '', second = 0, cell = 1, dpr = 1;
 
   function read() {
+    clearTimeout(timer);
     const text = format.format(new Date());
     if (text !== shown) {
       shown = text;
@@ -33,7 +34,7 @@ export function clock(root) {
       }
       wake(task);
     }
-    if (!document.hidden) setTimeout(read, 1005 - (Date.now() % 1000));
+    if (!document.hidden) timer = setTimeout(read, 1005 - (Date.now() % 1000));
   }
 
   // Every dot of the new digit starts from the nearest free dot of the old one.

@@ -40,7 +40,7 @@ export function dotText(heading) {
     }
   }
 
-  let cell = 0, pad = 0, dpr = 1;
+  let cell = 0, pad = 0, dpr = 1, arrived = false;
   function resize() {
     const size = parseFloat(getComputedStyle(heading).fontSize);
     const ratio = Math.min(devicePixelRatio, 2);
@@ -57,7 +57,9 @@ export function dotText(heading) {
     const box = canvas.getBoundingClientRect();
     const px = (pointer.x - box.left - pad) / cell, py = (pointer.y - box.top - pad) / cell;
     const near = pointer.on && !still && px > -4 && py > -4 && px < cols + 4 && py < rows + 4;
-    let busy = near;
+    // Stay scattered until the heading itself is properly on screen.
+    arrived ||= still || box.top + pad < innerHeight * .85;
+    let busy = near || !arrived;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -66,7 +68,7 @@ export function dotText(heading) {
     ctx.beginPath();
     for (const d of dots) {
       if (still) { d.dx = d.dy = d.vx = d.vy = d.wait = 0; }
-      if (d.wait > 0) { d.wait -= dt; busy = true; }
+      if (d.wait > 0) { if (arrived) d.wait -= dt; busy = true; }
       else {
         let fx = 0, fy = 0;
         if (near) {

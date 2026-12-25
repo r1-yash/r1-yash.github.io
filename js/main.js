@@ -3,6 +3,9 @@ import { dotText } from './dottext.js';
 import { field } from './field.js';
 import { nav } from './nav.js';
 
+// On a very slow connection the page may already have fallen back to plain text.
+document.documentElement.classList.add('js');
+
 nav();
 document.querySelectorAll('.dots').forEach(dotText);
 clock(document.querySelector('.clock'));
