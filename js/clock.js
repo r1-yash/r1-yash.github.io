@@ -37,6 +37,10 @@ export function clock(root) {
     if (!document.hidden) timer = setTimeout(read, 1005 - (Date.now() % 1000));
   }
 
+  // x and y are set here as well as while drawing: off screen nothing is drawn, and
+  // the next change still needs to know where each dot is.
+  const moving = (f, t, extra = false) => ({ x: f[0], y: f[1], fx: f[0], fy: f[1], tx: t[0], ty: t[1], extra });
+
   // Every dot of the new digit starts from the nearest free dot of the old one.
   // Old dots left over slide into the closest place in the new shape.
   function change(digit, value) {
@@ -44,7 +48,7 @@ export function clock(root) {
     const to = glyph(value).cells;
     digit.value = value;
     if (!from.length || isStill()) {
-      digit.dots = to.map(([x, y]) => ({ x, y, fx: x, fy: y, tx: x, ty: y }));
+      digit.dots = to.map((t) => moving(t, t));
       digit.t = 1;
       return;
     }
@@ -54,9 +58,9 @@ export function clock(root) {
     digit.dots = to.map((t) => {
       const f = nearest(free.length ? free : from, t);
       if (free.length) free.splice(free.indexOf(f), 1);
-      return { fx: f[0], fy: f[1], tx: t[0], ty: t[1] };
+      return moving(f, t);
     });
-    for (const f of free) { const t = nearest(to, f); digit.dots.push({ fx: f[0], fy: f[1], tx: t[0], ty: t[1], extra: true }); }
+    for (const f of free) digit.dots.push(moving(f, nearest(to, f), true));
     digit.t = 0;
   }
 
