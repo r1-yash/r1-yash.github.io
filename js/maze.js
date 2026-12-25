@@ -60,6 +60,7 @@ export function distances(maze, from) {
 export class Agent {
   constructor(maze, start, goal, random = Math.random) {
     Object.assign(this, { maze, goal, random, cell: start, path: [start], seen: new Set([start]) });
+    this.cameFrom = new Map(); // each cell reached, and the cell before it
   }
   get done() { return this.cell === this.goal; }
 
@@ -71,7 +72,9 @@ export class Agent {
     const options = openNeighbours(this.maze, this.cell).filter((c) => !this.seen.has(c));
     if (options.length) {
       const scores = options.map(guess);
-      this.cell = options[scores.indexOf(Math.min(...scores))];
+      const next = options[scores.indexOf(Math.min(...scores))];
+      this.cameFrom.set(next, this.cell);
+      this.cell = next;
       this.seen.add(this.cell);
       this.path.push(this.cell);
     } else {

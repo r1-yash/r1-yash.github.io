@@ -66,7 +66,7 @@ export function play() {
   function race() {
     const start = fresh();
     if (isStill()) { agent = new Agent(maze, start, goal); agentFrom = start; }
-    player = { cell: start, from: start, time: 1, finish: 0 };
+    player = { cell: start, from: start, time: 1, finish: 0, trail: [] };
     mode = 'countdown'; clock = -COUNTDOWN; agentFinish = 0; held = [];
     game.classList.add('racing');
     button.textContent = 'Stop race';
@@ -115,13 +115,20 @@ export function play() {
   // --- movement ------------------------------------------------------------
   const offset = { up: () => -cols, down: () => cols, left: () => -1, right: () => 1 };
 
+  // The step just finished joins the trail, unless it's already part of it.
+  function rememberStep() {
+    const { from, cell: to, trail: steps } = player;
+    if (from !== to && !steps.some(([a, b]) => (a === from && b === to) || (a === to && b === from))) steps.push([from, to]);
+  }
+
   function movePlayer(dt) {
     player.time += dt / PLAYER_STEP;
     if (player.time < 1) return;
     // The newest direction wins if it's open. Otherwise carry on with an older
     // one, so a turn can be pressed just before the corner.
     const dir = held.find((d) => !maze.walls[player.cell + offset[d]()]);
-    if (!dir) { player.from = player.cell; player.time = 1; return; }
+    if (!dir) { rememberStep(); player.from = player.cell; player.time = 1; return; }
+    rememberStep();
     player.from = player.cell;
     player.cell += offset[dir]();
     player.time = Math.min(player.time - 1, .9);
@@ -179,13 +186,22 @@ export function play() {
     return [X(from) + (X(to) - X(from)) * k, Y(from) + (Y(to) - Y(from)) * k];
   }
 
+  // Lines between cells, then one last piece up to where the marker is now.
+  function trail(steps, side, colour, thick, last) {
+    ctx.strokeStyle = colour; ctx.lineWidth = thick;
+    ctx.beginPath();
+    for (const [a, b] of steps) { ctx.moveTo(X(a) + side, Y(a) + side); ctx.lineTo(X(b) + side, Y(b) + side); }
+    if (last) { ctx.moveTo(X(last[0]) + side, Y(last[0]) + side); ctx.lineTo(last[1][0] + side, last[1][1] + side); }
+    ctx.stroke();
+  }
+
   function draw(dt) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, canvas.height);
     const counting = mode === 'countdown';
 
     const ease = isStill() ? 1 : 1 - Math.exp(-dt * 9);
-    ctx.fillStyle = counting ? '#3a3a40' : '#66666e';
+    ctx.fillStyle = counting ? '#323237' : '#4c4c53';
     ctx.beginPath();
     for (let c = 0; c < dots.length; c++) {
       dots[c] += (maze.walls[c] - dots[c]) * ease;
@@ -193,29 +209,39 @@ export function play() {
     }
     ctx.fill();
 
-    // Where the agent has been: its current path is brighter than the dead ends.
-    const path = new Set(agent.path);
-    for (const [bright, colour] of [[false, '#4a4a51'], [true, '#b4b4bb']]) {
-      ctx.fillStyle = colour;
-      ctx.beginPath();
-      for (const c of agent.seen) if (path.has(c) === bright) circle(X(c), Y(c), cell * (bright ? .1 : .08));
-      ctx.fill();
+    // Trails are lines, so they can't be mistaken for walls. In a race each keeps
+    // to its own side of the corridor, so both show where the routes overlap.
+    const pace = mode === 'idle' ? IDLE_STEP : RACE_STEP;
+    const agentAt = between(agentFrom, agent.cell, agentTime / pace);
+    const side = player ? cell * .17 : 0;
+    const route = new Set(agent.path);
+    const tried = [], current = [];
+    for (const [to, from] of agent.cameFrom) {
+      if (to !== agent.cell) (route.has(to) ? current : tried).push([from, to]);
+    }
+    ctx.lineCap = 'round';
+    ctx.setLineDash([0, cell / 3]);
+    trail(tried, side, '#55555c', cell * .13);
+    trail(current, side, '#c9c9ce', cell * .15, [agentFrom, agentAt]);
+    ctx.setLineDash([]);
+    if (player) {
+      const playerAt = between(player.from, player.cell, player.time);
+      trail(player.trail, -side, '#f4f4f5', cell * .15, [player.from, playerAt]);
     }
 
     const beat = isStill() ? 0 : Math.sin(pulse * 4) * .05;
     ctx.fillStyle = '#5f82ff';
     ctx.beginPath(); circle(X(goal), Y(goal), cell * (.36 + beat)); ctx.fill();
 
-    // The agent is a ring, the player a larger solid disc.
-    const pace = mode === 'idle' ? IDLE_STEP : RACE_STEP;
-    const [ax, ay] = between(agentFrom, agent.cell, agentTime / pace);
-    ctx.fillStyle = '#0a0a0b'; ctx.strokeStyle = '#f4f4f5'; ctx.lineWidth = Math.max(1.5, cell * .12);
-    ctx.beginPath(); circle(ax, ay, cell * .3); ctx.fill(); ctx.stroke();
+    // The player is a solid disc and the agent a wider ring, so on the same cell
+    // the ring goes round the disc and both stay visible.
     if (player) {
-      const [px, py] = between(player.from, player.cell, player.time);
+      const [x, y] = between(player.from, player.cell, player.time);
       ctx.fillStyle = '#f4f4f5';
-      ctx.beginPath(); circle(px, py, cell * .46); ctx.fill();
+      ctx.beginPath(); circle(x, y, cell * .3); ctx.fill();
     }
+    ctx.strokeStyle = '#f4f4f5'; ctx.lineWidth = Math.max(1.5, cell * .11);
+    ctx.beginPath(); circle(...agentAt, cell * .46); ctx.stroke();
 
     if (counting) {
       const n = String(Math.ceil(-clock) || 1), size = cell * 1.1;
