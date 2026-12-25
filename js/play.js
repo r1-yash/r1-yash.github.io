@@ -3,10 +3,10 @@ import { glyph } from './font.js';
 import { addTask, isStill, wake } from './loop.js';
 import { Agent, raceMaze } from './maze.js';
 
-// Seconds per step. In a race the agent moves at exactly the player's speed, so
-// only the route decides who wins. Raise RACE_STEP to make the agent slower.
+// Seconds per step. The level sets the agent's speed in a race; on Normal it moves
+// at exactly the player's speed, so only the route decides who wins.
 const PLAYER_STEP = .085;
-const RACE_STEP = PLAYER_STEP;
+const LEVELS = { easy: .11, normal: PLAYER_STEP, hard: .072 };
 const IDLE_STEP = .045;     // faster when nobody is playing
 const COUNTDOWN = 3;
 const SHOW_RESULT = 20;     // seconds before the agent goes back to exploring
@@ -22,7 +22,7 @@ const seconds = (t) => `${t.toFixed(2)} s`;
 export function play() {
   const byId = (id) => document.getElementById(id);
   const game = byId('game'), canvas = byId('maze'), button = byId('race');
-  const label = byId('game-state'), timer = byId('game-time'), help = byId('game-help'), result = byId('game-result'), mind = byId('mind');
+  const label = byId('game-state'), timer = byId('game-time'), help = byId('game-help'), result = byId('game-result'), mind = byId('mind'), levels = byId('levels');
   const ctx = canvas.getContext('2d');
 
   let cols = 0, rows = 0, cell = 10, dpr = 1, width = 0;
@@ -31,6 +31,7 @@ export function play() {
   let agentFrom = 0, agentTime = 0, rest = 0, pulse = 0;
   let mode = 'idle';         // idle, countdown, race, chase (agent won, player still going), over
   let clock = 0, agentFinish = 0;
+  let raceStep = LEVELS.normal;
   let held = [];             // directions held, newest first
   let notes = [];            // scores still showing on the maze
   let said = 9;              // seconds since the line under the maze last changed
@@ -68,6 +69,8 @@ export function play() {
   // --- race ----------------------------------------------------------------
   function race() {
     const start = fresh();
+    raceStep = LEVELS[levels.querySelector(':checked').value];
+    levels.disabled = true;          // no changing speed half-way
     if (isStill()) { agent = new Agent(maze, start, goal); agentFrom = start; }
     player = { cell: start, from: start, time: 1, finish: 0, trail: [] };
     mode = 'countdown'; clock = -COUNTDOWN; agentFinish = 0; held = [];
@@ -84,6 +87,7 @@ export function play() {
   // Back to the agent on its own.
   function end() {
     mode = 'idle'; player = null; held = [];
+    levels.disabled = false;
     game.classList.remove('racing');
     button.textContent = 'Race the agent';
     label.textContent = 'Agent exploring';
@@ -97,6 +101,7 @@ export function play() {
     const won = player.finish && player.finish <= agentFinish;
     const you = player.finish ? seconds(player.finish) : 'not finished';
     mode = 'over'; held = []; rest = 0;
+    levels.disabled = false;
     game.classList.remove('racing');
     label.textContent = won ? 'You win' : 'Agent wins';
     timer.textContent = '';
@@ -110,7 +115,7 @@ export function play() {
     // Work out when the agent would have arrived, so both times can be shown.
     let steps = 0;
     while (!agent.done) { agent.step(); steps++; }
-    agentFinish = clock + (steps ? RACE_STEP * steps - agentTime : 0);
+    agentFinish = clock + (steps ? raceStep * steps - agentTime : 0);
     agentFrom = agent.cell;
     finish();
   }
@@ -178,7 +183,7 @@ export function play() {
       result.textContent = 'Go.';
     }
     if (mode === 'race') {
-      moveAgent(dt, RACE_STEP);
+      moveAgent(dt, raceStep);
       movePlayer(dt);
       if (player.cell === goal) { playerWins(); return; }
       if (agent.done) {
@@ -233,7 +238,7 @@ export function play() {
 
     // Trails are lines down the middle of the corridor, so they can't be mistaken
     // for walls. Where both have been, the line is striped in both colours.
-    const pace = mode === 'idle' ? IDLE_STEP : RACE_STEP;
+    const pace = mode === 'idle' ? IDLE_STEP : raceStep;
     const agentAt = between(agentFrom, agent.cell, agentTime / pace);
     const playerAt = player && between(player.from, player.cell, player.time);
     const route = new Set(agent.path);
@@ -308,7 +313,7 @@ export function play() {
   button.addEventListener('click', () => (mode === 'countdown' || mode === 'race' ? end() : race()));
 
   addEventListener('keydown', (e) => {
-    if (!playing() || e.target.closest?.('input')) return;
+    if (!playing() || e.target.closest?.('input[type=text]')) return;
     if (e.key === 'Escape') { end(); return; }
     const dir = KEYS[e.code];
     if (!dir || e.metaKey || e.ctrlKey || e.altKey) return;

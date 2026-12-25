@@ -160,7 +160,26 @@ mark { padding: 2px 6px; background: var(--white); color: var(--bg); }
 .racing #maze { touch-action: none; cursor: default; }
 .game-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 16px clamp(16px, 2vw, 28px); border-top: 1px solid var(--line); }
 .game-foot .legend { display: flex; margin-left: auto; font: 400 13px/1.5 var(--mono); }
-#game-help { flex: 1 1 14em; font-size: 16px; line-height: 1.45; }
+#game-help { flex: 1 1 50%; font-size: 16px; line-height: 1.45; }
+/* The level as an arcade meter: three blocks of pixels that fill up to the choice.
+   They are ordinary radio buttons, so arrow keys and screen readers work. */
+.levels { display: flex; align-items: center; margin-left: auto; border: 0; font: 500 14px/1 var(--mono); }
+.levels legend { float: left; margin-right: 14px; color: var(--muted); }
+.levels label { position: relative; display: flex; align-items: flex-end; height: 41px; padding: 8px 2px; cursor: pointer; }
+.levels input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.levels i { --on: #34343a; display: block; pointer-events: none; width: 31px; height: 25px; background: linear-gradient(var(--bg) 1px, transparent 1px) 0 0 / 100% 6px, linear-gradient(90deg, var(--bg) 1px, transparent 1px) 0 0 / 6px 100%, var(--on); }
+.levels label:nth-of-type(1) i { height: 13px; }
+.levels label:nth-of-type(2) i { height: 19px; }
+.levels label:has(:checked) i, .levels label:has(~ label :checked) i { --on: var(--white); }
+.levels:has([value=hard]:checked) i { --on: #ff5c5c; }
+.levels label:hover i { filter: brightness(1.25); }
+.levels span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.levels::after { content: "Normal"; width: 4em; margin-left: 12px; color: var(--white); }
+.levels:has([value=easy]:checked)::after { content: "Easy"; }
+.levels:has([value=hard]:checked)::after { content: "Hard"; color: #ff5c5c; }
+.levels label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.levels:disabled { opacity: .55; }
+.levels:disabled label { cursor: default; }
 button.button { cursor: pointer; font-family: var(--mono); line-height: 1.6; }
 
 /* 07 Contact */
@@ -191,7 +210,8 @@ button.button { cursor: pointer; font-family: var(--mono); line-height: 1.6; }
   .numbers .label { font-size: 11px; letter-spacing: .06em; line-height: 1.5; }
   .contact li { grid-template-columns: minmax(0, 1fr) auto; }
   .contact .label { grid-column: 1 / -1; }
-  .game-foot .legend { margin-left: 0; }
+  .game-foot .legend, .levels { margin-left: 0; }
+  #game-help { flex-basis: 100%; }
 }
 
 .project, #experience { scroll-margin-top: 36px; }
