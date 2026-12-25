@@ -153,14 +153,15 @@ export function play() {
     }
   }
 
-  // Show the scores the agent really used, for a moment. The line in words changes
-  // less often, so there is time to read it.
+  // Show the scores the agent really used, for a moment. In a race the maze stays
+  // clear and only the line in words shows them. That line changes less often, so
+  // there is time to read it.
   const way = (from, to) => ({ [-cols]: 'up', [cols]: 'down', [-1]: 'left', 1: 'right' })[to - from];
   function think({ at, options, scores, next }) {
-    options.forEach((c, i) => notes.push({ cell: c, text: Math.round(scores[i]), chosen: c === next, age: 0 }));
+    if (mode === 'idle') options.forEach((c, i) => notes.push({ cell: c, text: Math.round(scores[i]), chosen: c === next, age: 0 }));
     if (said < .7) return;
     said = 0;
-    mind.textContent = `Agent's options: ${options.map((c, i) => `${way(at, c)} ${scores[i].toFixed(1)}`).join(', ')}. It went ${way(at, next)}.`;
+    mind.textContent = `Lowest score wins: ${options.map((c, i) => `${way(at, c)} ${scores[i].toFixed(1)}`).join(', ')}. It went ${way(at, next)}.`;
   }
 
   function update(dt) {
