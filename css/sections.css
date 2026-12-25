@@ -173,3 +173,9 @@ button.button { cursor: pointer; font-family: var(--mono); line-height: 1.6; }
 /* Narrow two-column panels: leave room for the links to take two lines */
 @media (max-width: 1240px) { .group:not(:last-child) { padding-bottom: 82px; } }
 @media (max-width: 380px) { .group:first-child:not(:last-child) { padding-bottom: 104px; } }
+
+/* Reserve the final size of each canvas, so nothing below moves when it draws */
+.matrix { container-type: inline-size; }
+.matrix canvas { height: max(134px, calc(28px + 100cqw * 7 / 53)); }
+#maze { aspect-ratio: 36 / 22; }
+@media (max-width: 600px) { #maze { aspect-ratio: 22 / 26; } }
