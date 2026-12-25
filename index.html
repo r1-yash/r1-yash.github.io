@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Singhal · AI agents and evaluation</title>
+<meta name="description" content="Yash Singhal builds AI agents, and the tests that show whether they actually work. Open to AI, ML and software roles in India or remote.">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // The page is complete without JavaScript. "js" only switches on the canvas
+  // versions, and is removed again if the scripts never start.
+  document.documentElement.classList.add('js');
+  setTimeout(function () {
+    if (!window.siteReady) document.documentElement.classList.remove('js');
+  }, 4000);
+</script>
+<script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#home"><img src="favicon.svg" alt="" width="22" height="22">Yash Singhal</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sections">
+    <span class="sr">Menu. Current section: </span><i class="live" aria-hidden="true"></i><span class="menu-now">00 Home</span><span class="menu-icon" aria-hidden="true"></span>
+  </button>
+  <nav aria-label="Sections">
+    <ul id="sections">
+      <li><a href="#identity"><b>01</b> Identity</a></li>
+      <li><a href="#stack"><b>02</b> Stack</a></li>
+      <li><a href="#projects"><b>03</b> Projects</a></li>
+      <li><a href="#logs"><b>04</b> Logs</a></li>
+      <li><a href="#stats"><b>05</b> Stats</a></li>
+      <li><a href="#play"><b>06</b> Play</a></li>
+      <li><a href="#contact"><b>07</b> Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+  <section id="home" class="home" data-name="00 Home">
+    <div class="intro">
+      <p class="label">( 00 ) // Home</p>
+      <div class="masthead">
+        <h1 class="dots name" data-lines="Yash|Singhal"><span class="dots-text">Yash Singhal</span></h1>
+        <div class="clock">
+          <p class="clock-head"><span>IST</span><i class="live" aria-hidden="true"></i></p>
+          <canvas aria-hidden="true"></canvas>
+          <p class="sr">Current time in India: <time></time></p>
+        </div>
+      </div>
+      <p class="lead">I build AI agents, and the tests that show whether they actually work.</p>
+      <ul class="typed">
+        <li style="--n:32;--d:.9s"><span>Autonomous agents with LangGraph</span></li>
+        <li style="--n:33;--d:2.1s"><span>Evaluation that grades every step</span></li>
+        <li style="--n:27;--d:3.3s"><span>Python and FastAPI backends</span></li>
+      </ul>
+      <ul class="tags">
+        <li><i class="live" aria-hidden="true"></i>Open to work</li>
+        <li>AI / ML / Software roles</li>
+        <li>India or remote</li>
+      </ul>
+      <p class="actions">
+        <a class="button solid" href="#projects">See projects</a>
+        <a class="button" href="https://github.com/r1-yash">GitHub <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+    <div class="y-slot" aria-hidden="true"></div>
+  </section>
+
+  <!-- Titles only for now, so the navigation, snapping and scrolling Y can be tried. -->
+  <section id="identity" data-name="01 Identity"><p class="label">( 01 ) // Identity</p><h2 class="dots" data-lines="Identity"><span class="dots-text">Identity</span></h2></section>
+  <section id="stack" data-name="02 Stack"><p class="label">( 02 ) // Stack</p><h2 class="dots" data-lines="Stack"><span class="dots-text">Stack</span></h2></section>
+  <section id="projects" data-name="03 Projects"><p class="label">( 03 ) // Projects</p><h2 class="dots" data-lines="Projects"><span class="dots-text">Projects</span></h2></section>
+  <section id="logs" data-name="04 Logs"><p class="label">( 04 ) // Logs</p><h2 class="dots" data-lines="Logs"><span class="dots-text">Logs</span></h2></section>
+  <section id="stats" data-name="05 Stats"><p class="label">( 05 ) // Stats</p><h2 class="dots" data-lines="Stats"><span class="dots-text">Stats</span></h2></section>
+  <section id="play" data-name="06 Play"><p class="label">( 06 ) // Play</p><h2 class="dots" data-lines="Play"><span class="dots-text">Play</span></h2></section>
+  <section id="contact" data-name="07 Contact"><p class="label">( 07 ) // Contact</p><h2 class="dots" data-lines="Contact"><span class="dots-text">Contact</span></h2></section>
+</main>
+</body>
+</html>
