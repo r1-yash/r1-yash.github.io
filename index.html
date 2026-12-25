@@ -84,7 +84,10 @@
         <a class="button" href="https://github.com/r1-yash">GitHub <span aria-hidden="true">↗</span></a>
       </p>
     </div>
-    <div class="y-slot" aria-hidden="true"></div>
+    <div class="y-side">
+      <div class="y-slot" aria-hidden="true"></div>
+      <p class="spell"><label for="spell">Type your name</label><input id="spell" type="text" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><span id="spell-hint" role="status"></span></p>
+    </div>
   </section>
 
   <section id="identity" class="split " data-name="01 Identity">
@@ -92,6 +95,7 @@
       <p class="label">( 01 ) // Identity</p>
       <h2 class="dots" data-lines="Identity"><span class="dots-text">Identity</span></h2>
       <p class="about">An AI and software engineer in training, building AI agents and the tests that grade them.</p>
+      <div class="stage" aria-hidden="true"></div>
     </header>
     <div class="body">
       <div class="panel config arrive">
@@ -133,6 +137,7 @@
       <p class="label">( 02 ) // Stack</p>
       <h2 class="dots" data-lines="Stack"><span class="dots-text">Stack</span></h2>
       <p class="about">The tools I work with. Pick one to see where I used it.</p>
+      <div class="stage" aria-hidden="true"></div>
     </header>
     <div class="body">
       <div class="picker" role="group" aria-label="Light up the tools a project uses">
@@ -215,8 +220,10 @@
       <p class="label">( 03 ) // Projects</p>
       <h2 class="dots" data-lines="Projects"><span class="dots-text">Projects</span></h2>
       <p class="about">Four projects, all public on GitHub.</p>
+      <div class="stage" aria-hidden="true"></div>
     </header>
     <div class="body">
+      <div class="stage for-job-pilot" aria-hidden="true"></div>
       <article class="panel project lead-project arrive" id="job-pilot">
         <div class="pad">
           <p class="label">Claude Code plugin</p>
@@ -244,6 +251,7 @@
         </div>
         <p class="panel-foot"><a class="repo" href="https://github.com/r1-yash/job-pilot">r1-yash/job-pilot <span aria-hidden="true">↗</span></a></p>
       </article>
+      <div class="stage for-debuggernaut" aria-hidden="true"></div>
       <article class="panel project arrive" id="debuggernaut">
         <div class="pad two">
           <div>
@@ -259,6 +267,7 @@
         </div>
         <p class="panel-foot"><a class="repo" href="https://github.com/r1-yash/Debuggernaut">r1-yash/Debuggernaut <span aria-hidden="true">↗</span></a></p>
       </article>
+      <div class="stage for-trajeval" aria-hidden="true"></div>
       <article class="panel project arrive" id="trajeval">
         <div class="pad two">
           <div>
@@ -282,6 +291,7 @@
         </div>
         <p class="panel-foot"><a class="repo" href="https://github.com/r1-yash/TrajEval">r1-yash/TrajEval <span aria-hidden="true">↗</span></a></p>
       </article>
+      <div class="stage for-cartograph" aria-hidden="true"></div>
       <article class="panel project arrive" id="cartograph">
         <div class="pad two">
           <div>
@@ -304,6 +314,7 @@
       <p class="label">( 04 ) // Logs</p>
       <h2 class="dots" data-lines="Logs"><span class="dots-text">Logs</span></h2>
       <p class="about">Daily totals from OneGrid, and my latest public commits.</p>
+      <div class="stage" aria-hidden="true"></div>
     </header>
     <div class="body">
       <div class="panel arrive">
@@ -337,7 +348,7 @@
         <div class="panel"><p class="number" id="n-current">12</p><p class="label">Current streak, days</p></div>
         <div class="panel"><p class="number" id="n-longest">81</p><p class="label">Longest streak, days</p></div>
       </div>
-      <div class="panel arrive needs-js">
+      <div class="panel arrive needs-js" id="heat-panel">
         <div class="matrix" id="matrix"><canvas aria-hidden="true"></canvas></div>
         <p class="reading" id="reading"></p>
         <p class="panel-foot legend"><span><i class="k gh"></i>GitHub contributions</span><span><i class="k lc"></i>LeetCode submissions</span><span class="muted">Bigger and brighter means more</span></p>
@@ -349,12 +360,14 @@
     <header class="head">
       <p class="label">( 06 ) // Play</p>
       <h2 class="dots" data-lines="Play"><span class="dots-text">Play</span></h2>
-      <p class="about">A small search agent looks for the white goal. It knows which way the goal is, but not where the walls are, so it explores, hits dead ends and backs out.</p>
+      <p class="about">A small search agent looks for the white goal. It knows which way the goal is, but not where the walls are, so it explores, hits dead ends and backs out. At each junction it scores the open ways: distance to the goal plus a little randomness. The lowest score wins.</p>
+      <div class="stage" aria-hidden="true"></div>
     </header>
     <div class="body">
       <div class="panel arrive" id="game">
         <p class="panel-bar"><span id="game-state">Agent exploring</span><span id="game-time" aria-hidden="true"></span></p>
         <canvas id="maze" role="img" aria-label="A maze made of dots. A search agent explores it, looking for a white goal."></canvas>
+        <p class="mind" id="mind" aria-hidden="true"></p>
         <div class="game-foot">
           <button type="button" class="button solid" id="race">Race the agent</button>
           <p id="game-help">Tap the maze to move the goal.</p>
@@ -377,6 +390,7 @@
         <li><span class="label">Email</span><a href="mailto:work.yashsinghal@gmail.com">work.yashsinghal<wbr>@gmail.com</a><button type="button" class="copy" data-copy="work.yashsinghal@gmail.com" aria-label="Copy email address">Copy</button></li>
       </ul>
       <p class="sr" id="copied" role="status"></p>
+      <div class="finale" aria-hidden="true"></div>
     </div>
   </section>
 </main>

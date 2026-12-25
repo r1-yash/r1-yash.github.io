@@ -14,7 +14,7 @@ document.documentElement.classList.add('js');
 nav();
 document.querySelectorAll('.dots').forEach(dotText);
 clock(document.querySelector('.clock'));
-field(document.getElementById('field'), document.querySelector('.y-slot'));
+field(document.getElementById('field'), document.getElementById('spell'), document.getElementById('spell-hint'));
 stack(document.getElementById('stack'));
 copyButtons();
 activity();

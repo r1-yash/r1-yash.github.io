@@ -6,7 +6,19 @@
 .split.wide .about { max-width: none; }
 @media (min-width: 960px) { .split:not(.wide) .head { position: sticky; top: calc(var(--bar) + clamp(40px, 9vh, 96px)); } }
 
-/* Panels are solid, so the Y never shows through reading text. */
+/* Empty places where the dots form a shape (field.js). Wide screens use the space
+   under each heading; small ones get a gap above each project. */
+.stage, .finale { display: none; }
+@media (min-width: 960px) {
+  .js .head .stage { display: block; height: clamp(190px, 100svh - 480px, 420px); margin-top: 28px; }
+  .js .finale { display: block; height: clamp(260px, 100svh - 400px, 460px); }
+}
+@media (max-width: 959px) {
+  .js .body > .stage { display: block; height: min(250px, 62vw); }
+  .js .finale { display: block; height: min(340px, 84vw); margin-top: 24px; }
+}
+
+/* Panels are solid, so the dots never show through reading text. */
 .panel { position: relative; min-width: 0; background: var(--bg); border: 1px solid var(--line); }
 .panel h3 { color: var(--white); font-weight: 500; font-size: 19px; line-height: 1.35; }
 .pad { padding: clamp(20px, 2.4vw, 32px); }
@@ -130,7 +142,12 @@ mark { padding: 2px 6px; background: var(--white); color: var(--bg); }
 .k.agent, .trail.agent { background: #ff5c5c; }
 .after { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; color: var(--muted); font-size: 16px; }
 
+/* With WebGL the dots land inside this panel, so it lets them show. */
+@media (prefers-reduced-motion: no-preference) { .flow #heat-panel { background: none; } }
+
 /* 06 Play */
+.mind { min-height: calc(3.2em + 22px); padding: 10px clamp(16px, 2vw, 28px) 12px; font: 400 14px/1.6 var(--mono); color: var(--text); }
+@media (min-width: 641px) { .mind { min-height: calc(1.6em + 22px); } }
 #maze { display: block; width: 100%; cursor: crosshair; }
 .racing #maze { touch-action: none; cursor: default; }
 .game-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 16px clamp(16px, 2vw, 28px); border-top: 1px solid var(--line); }

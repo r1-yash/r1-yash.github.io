@@ -1,5 +1,6 @@
 // The year as dots. Each day is split down the middle: GitHub on the left in
 // white, LeetCode on the right in blue. A day with only one is a whole dot.
+import { heat } from './field.js';
 import { addTask, isStill, wake } from './loop.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -41,6 +42,25 @@ export function matrix(root, output, days, describe) {
     canvas.style.height = `${height}px`;
     canvas.width = width * dpr; canvas.height = height * dpr;
     choose(chosen);
+    share(height);
+  }
+
+  // Tell the travelling dots where each active day is, in a box from -1 to 1
+  // across the canvas.
+  function share(height) {
+    const unit = 2 / width;
+    heat.days = days.slice(first).flatMap((d, i) => {
+      const g = d.g ?? 0, l = d.l ?? 0;
+      if (!g && !l) return [];
+      const both = g && l, x = (Math.floor(i / 7) + .5) * cell, y = HEAD + (i % 7 + .5) * cell;
+      const parts = [
+        g && { side: both ? -1 : 0, r: cell * RADIUS[g] * unit * (both ? .8 : 1), a: GLOW[g], c: 0 },
+        l && { side: both ? 1 : 0, r: cell * RADIUS[l] * unit * (both ? .8 : 1), a: GLOW[l], c: 1 },
+      ].filter(Boolean);
+      return [{ x: x * unit - 1, y: (height / 2 - y) * unit, cell: cell * unit, parts }];
+    });
+    heat.changed++;
+    heat.wake?.();
   }
 
   function half(x, y, r, side) {
@@ -52,7 +72,7 @@ export function matrix(root, output, days, describe) {
 
   function tick(dt) {
     if (!width) return false;
-    if (isStill()) t = 9;
+    if (isStill() || document.documentElement.classList.contains('flow')) t = 9;
     else if (t < 0) {
       if (canvas.getBoundingClientRect().top > innerHeight * .8) { draw(); return true; }
       t = 0;
@@ -89,8 +109,8 @@ export function matrix(root, output, days, describe) {
         } else { ctx.fillStyle = '#3a3a40'; half(x, y, cell * RADIUS[0], 0); }
       } else {
         const both = g && l;
-        if (g) { ctx.fillStyle = '#f4f4f5'; ctx.globalAlpha = GLOW[g]; half(x, y, cell * RADIUS[g] * pop, both ? -1 : 0); }
-        if (l) { ctx.fillStyle = '#5f82ff'; ctx.globalAlpha = GLOW[l]; half(x, y, cell * RADIUS[l] * pop, both ? 1 : 0); }
+        if (g) { ctx.fillStyle = '#f4f4f5'; ctx.globalAlpha = GLOW[g] * heat.shown; half(x, y, cell * RADIUS[g] * pop, both ? -1 : 0); }
+        if (l) { ctx.fillStyle = '#5f82ff'; ctx.globalAlpha = GLOW[l] * heat.shown; half(x, y, cell * RADIUS[l] * pop, both ? 1 : 0); }
       }
       if (i === chosen && t >= 0) {
         ctx.globalAlpha = 1; ctx.strokeStyle = '#f4f4f5'; ctx.lineWidth = 1;
@@ -116,6 +136,7 @@ export function matrix(root, output, days, describe) {
   });
 
   const task = addTask(tick, canvas);
+  heat.redraw = () => wake(task);
   new ResizeObserver(resize).observe(root);
   resize();
   document.fonts.ready.then(() => wake(task));
