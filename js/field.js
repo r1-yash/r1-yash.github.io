@@ -44,6 +44,9 @@ const SMALL_STOPS = [
   small('Y', '#contact .finale', null, { clear: 1, to: .7 }),
 ];
 
+// The project each shape belongs to, so its box can light up with it.
+const PROJECT = { plane: 'job-pilot', bug: 'debuggernaut', tick: 'debuggernaut', path: 'trajeval', tree: 'cartograph' };
+
 // The heatmap (matrix.js) and this canvas hand over to each other: the dots land
 // on the days, then the real chart appears in their place.
 export const heat = { days: null, shown: 1, changed: 0, redraw: () => {} };
@@ -126,7 +129,7 @@ export function field(canvas, input, hint) {
   let stops = [], shapes = {};       // shapes: name -> { dots, buffer }
   let move, live, moving = true;     // spring state; live is what the card reads
   let glow = 0, mx = 0, my = 0, lookX = 0, lookY = 0, eased = -1;
-  let ripples = [], typed = '', heatSeen = 0;
+  let ripples = [], typed = '', heatSeen = 0, lit = null;
 
   // --- drawing -------------------------------------------------------------
   function compile(vertex, names) {
@@ -386,6 +389,13 @@ export function field(canvas, input, hint) {
     return heat.shown !== want;
   }
 
+  function lightUp(stop) {
+    const box = PROJECT[stop.shape] ? document.getElementById(PROJECT[stop.shape]) : null;
+    if (box === lit) return;
+    lit?.classList.remove('now'); box?.classList.add('now');
+    lit = box;
+  }
+
   function tick(dt, now) {
     if (heat.changed !== heatSeen) { heatSeen = heat.changed; delete shapes.heat; choose(); }
     const scroll = Math.max(scrollY, 0);
@@ -393,6 +403,7 @@ export function field(canvas, input, hint) {
       glow = lookX = lookY = 0; heat.shown = 1;
       if (moving) { move.fill(0); live.fill(0); }
       const at = place(stops[Math.round(progress(scroll))], now);
+      lightUp(at.stop);
       draw(at, at, 0, scroll);
       moving = false;
       return false;
@@ -415,6 +426,7 @@ export function field(canvas, input, hint) {
     const turn = 1 - Math.exp(-dt * 4.5);
     lookX += (wantX - lookX) * turn; lookY += (wantY - lookY) * turn;
 
+    lightUp(stops[Math.round(eased)]);
     const landing = handOver(dt, eased);
     const a = place(stops[i], now), b = place(stops[i + 1], now);
     const at = t < .02 ? a : t > .98 ? b : null;

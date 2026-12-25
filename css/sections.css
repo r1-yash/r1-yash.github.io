@@ -14,7 +14,7 @@
   .js .finale { display: block; height: clamp(260px, 100svh - 400px, 460px); }
 }
 @media (max-width: 959px) {
-  .js .body > .stage { display: block; height: min(250px, 62vw); }
+  .js .body > .stage { display: block; height: min(250px, 62vw); margin-bottom: -28px; }
   .js .finale { display: block; height: min(340px, 84vw); margin-top: 24px; }
 }
 
@@ -23,7 +23,9 @@
 .panel h3 { color: var(--white); font-weight: 500; font-size: 19px; line-height: 1.35; }
 .pad { padding: clamp(20px, 2.4vw, 32px); }
 .panel-bar, .panel-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 13px clamp(20px, 2.4vw, 32px); font: 400 13px/1.5 var(--mono); }
-.panel-bar { color: var(--muted); border-bottom: 1px solid var(--line); }
+.panel-bar { align-items: baseline; background: #141417; color: #a5a5ac; border-bottom: 1px solid var(--line); }
+.panel-bar > :first-child { color: var(--white); font-size: 16px; font-weight: 500; }
+.panel-bar > :first-child::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 12px; border-radius: 50%; background: var(--accent); vertical-align: .1em; }
 .panel-foot { border-top: 1px solid var(--line); }
 .muted, .note { color: var(--muted); }
 .note { margin-top: 16px; font-size: 16px; line-height: 1.5; }
@@ -85,7 +87,13 @@ html:not(.js) .copy, html:not(.js) .picker, html:not(.js) #game, html:not(.js) .
 .js .filtering .where { visibility: hidden; opacity: 0; }
 
 /* 03 Projects */
-.project h3 { margin: 8px 0 12px; font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.01em; line-height: 1.2; }
+#projects .body { gap: 44px; }
+.project { border-color: #3a3a40; transition: border-color .4s, opacity .7s, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.project .panel-bar { border-color: #3a3a40; transition: background .4s, border-color .4s; }
+/* The project whose shape the dots are showing (field.js) */
+.project.now, .project.now .panel-bar { border-color: #a5a5ac; }
+.project.now .panel-bar { background: #1e1e23; }
+.project h3 { margin: 0 0 12px; font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.01em; line-height: 1.2; }
 .project p + p:not(.pips) { margin-top: 12px; }
 .lead-project h3 { font-size: clamp(30px, 3.2vw, 44px); }
 .big { max-width: 30em; color: var(--white); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; }
