@@ -3,12 +3,11 @@ import { glyph } from './font.js';
 import { addTask, isStill, wake } from './loop.js';
 import { Agent, raceMaze } from './maze.js';
 
-// How long the agent takes per step in a race. Higher is easier for the visitor.
-// 72 ms came from simulating 6,000 races against a modelled player, who wins
-// about six in ten.
-const RACE_STEP = .072;
-const IDLE_STEP = .045;     // faster when nobody is playing
+// Seconds per step. In a race the agent moves at exactly the player's speed, so
+// only the route decides who wins. Raise RACE_STEP to make the agent slower.
 const PLAYER_STEP = .085;
+const RACE_STEP = PLAYER_STEP;
+const IDLE_STEP = .045;     // faster when nobody is playing
 const COUNTDOWN = 3;
 const SHOW_RESULT = 20;     // seconds before the agent goes back to exploring
 const GIVE_UP = 25;         // seconds a beaten player has to finish and get a time
