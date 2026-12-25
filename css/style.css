@@ -93,8 +93,8 @@ section { min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--
 .spell { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 14px; margin-top: 10px; font: 400 14px/1.5 var(--mono); }
 .spell label { color: var(--muted); }
 .spell input { width: 11em; padding: 6px 2px; background: none; border: 0; border-bottom: 1px solid #55555c; border-radius: 0; color: var(--white); font: 400 16px/1.4 var(--mono); caret-color: var(--accent); }
-.spell input:focus { border-color: var(--white); outline: none; }
-.spell input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* The cursor and a thicker blue line show focus here, instead of the usual box. */
+.spell input:focus { outline: none; border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
 #spell-hint:empty { display: none; }
 
 @media (min-width: 1240px) { .progress { display: grid; } }
